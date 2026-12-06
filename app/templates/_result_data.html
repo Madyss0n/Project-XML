@@ -15,7 +15,7 @@
       {% endif %}
 
       {% if records %}
-      <p class="result-summary">Получено записей: <strong>{{ records|length }}</strong>. Ниже — поля из вашего XML.</p>
+      <p class="result-summary">Получено записей: <strong>{{ records|length }}</strong>.</p>
       <div class="table-scroll" tabindex="0" role="region" aria-label="Данные из XML">
         <table>
           <thead><tr>{% for key, label in columns %}<th scope="col">{{ label }}</th>{% endfor %}</tr></thead>

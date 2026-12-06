@@ -26,7 +26,7 @@
           <label for="history-outcome">Результат</label>
           <select id="history-outcome" name="outcome">
             <option value="">Все результаты</option>
-            <option value="success" {% if outcome == 'success' %}selected{% endif %}>Провалидированные</option>
+            <option value="success" {% if outcome == 'success' %}selected{% endif %}>Успешные</option>
             <option value="error" {% if outcome == 'error' %}selected{% endif %}>Ошибки</option>
           </select>
         </div>

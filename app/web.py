@@ -4,7 +4,7 @@ from sqlite3 import Error as SQLiteError
 from flask import Flask, render_template, request, send_file
 
 from app.database import parse_records, read_history
-from app.logger import setup_logger
+from app.logger import read_log, setup_logger
 from app.validator import SCHEMAS, XMLValidationError, ValidationStorageError, validate_xml, decode_xml, normalize_encoding
 
 app = Flask(__name__)
@@ -90,6 +90,21 @@ def download():
     xml_text = normalize_encoding(request.form.get('xml_text', ''))
     return send_file(BytesIO(xml_text.encode('utf-8')), mimetype='application/xml',
                      as_attachment=True, download_name=filename)
+
+
+@app.get('/logs')
+def logs():
+    error = None
+    status = 200
+    try:
+        log_text = read_log()
+    except FileNotFoundError:
+        log_text = ''
+    except OSError:
+        log_text = ''
+        error = 'Не удалось прочитать журнал. Проверьте доступ к файлу log/app_log.'
+        status = 503
+    return render_template('logs.html', log_text=log_text, error=error), status, {'Cache-Control': 'no-store'}
 
 
 @app.get('/history')

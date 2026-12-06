@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Журнал событий</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  {% include '_navigation.html' %}
+  <main>
+    <h1>Журнал событий</h1>
+    <p>Файл <code>log/app_log</code>. Показаны последние 500 строк в пределах 256 КБ, новые записи внизу.</p>
+    <form method="get" action="{{ url_for('logs') }}" class="history-filters">
+      <button type="submit">Обновить журнал</button>
+      <a href="{{ url_for('history', show_table=1, outcome='error') }}">Ошибки валидации</a>
+    </form>
+    {% if error %}
+      <p class="notice error" role="alert">{{ error }}</p>
+    {% elif log_text %}
+      <pre class="log-output" tabindex="0" role="region" aria-label="Содержимое журнала">{{ log_text }}</pre>
+    {% else %}
+      <p>В журнале пока нет записей.</p>
+    {% endif %}
+  </main>
+</body>
+</html>
