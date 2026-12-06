@@ -1,0 +1,8 @@
+<header class="topbar">
+  <a class="brand" href="{{ url_for('validate') }}">XML-валидатор</a>
+  <nav aria-label="Навигация">
+    <a href="{{ url_for('validate') }}"{% if request.endpoint == 'validate' %} aria-current="page"{% endif %}>Проверка XML</a>
+    <a href="{{ url_for('history') }}"{% if request.endpoint in ('history', 'history_results') %} aria-current="page"{% endif %}>История проверок</a>
+    <a href="{{ url_for('logs') }}"{% if request.endpoint == 'logs' %} aria-current="page"{% endif %}>Журнал событий</a>
+  </nav>
+</header>
